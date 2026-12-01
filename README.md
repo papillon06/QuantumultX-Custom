@@ -67,8 +67,37 @@ https://raw.githubusercontent.com/papillon06/QuantumultX-Custom/main/AdBlock/Ama
 
 已检查规则保留完整、初始启用范围和 JS 语法；未在手机上的 Quantumult X / 高德 App 实测。已有广告缓存可能影响结果，先尝试 App 内清缓存；不必为了首次测试直接卸载。
 
+## 小蚕霸王餐
+
+基于 `fmz200/wool_scripts` 中的小蚕霸王餐重写规则自定义维护，当前版本**已临时剥离主网关 `gw.xiaocantech.com`**，用于排查掉登录问题：
+
+- 已注释涉及核心网关的两条规则（`/rpc` 红包推广与 `/g/pa` 更新弹窗）。
+- 已从 `hostname` 中移除 `gw.xiaocantech.com`，不再对其执行 HTTPS MitM 解密。
+- 仅保留 `zlsdk.1rtb.net`、`sdk.1rtb.net` 广告 SDK 拦截与 `web2.realtech-inc.com` 首页横幅 `theme.json` 拦截。
+
+### 添加到 Quantumult X（小蚕霸王餐）
+
+在「重写 → 规则资源 → ＋」中添加以下地址，资源标签可填写「小蚕自定义」，资源解析器关闭，保存、更新并启用；**同时停用此前订阅的原版小蚕重写资源**，并确认分流中 `xiaocantech.com` 走 `DIRECT`。
+
+```text
+https://raw.githubusercontent.com/papillon06/QuantumultX-Custom/main/AdBlock/XiaoCanBaWangCan.snippet
+```
+
+### 当前规则状态
+
+| 规则项目 | 目标域名/路径 | 当前状态 |
+| --- | --- | --- |
+| 去广告 SDK | `zlsdk.1rtb.net/sdk/req_ad` | 开启 |
+| 红包推广 | `gw.xiaocantech.com/rpc`（`url-and-header`） | 停用（已注释） |
+| 首页横幅推广 | `web2.realtech-inc.com/.../theme.json` | 开启 |
+| 开屏广告 SDK | `sdk.1rtb.net/sdk/req_ad?` | 开启 |
+| 更新弹窗 | `gw.xiaocantech.com/g/pa` | 停用（已注释） |
+
+如需修改或恢复主网关测试，可直接打开 [小蚕规则编辑页](https://github.com/papillon06/QuantumultX-Custom/edit/main/AdBlock/XiaoCanBaWangCan.snippet)。
+
 ## 来源与署名
 
 - 高德规则原作者：@ddgksf2013。[原版规则](https://github.com/ddgksf2013/Rewrite/blob/master/AdBlock/AmapAds.conf)。
 - [原版高德脚本](https://github.com/ddgksf2013/Scripts/blob/master/amap.js)、[原版 AMDC 脚本](https://github.com/ddgksf2013/Scripts/blob/master/amdc.js)。
-- 本仓库保留 papillon06 的开关选择、添加中文编号说明，并将脚本引用指向本仓库；不将原作者作品重新声明为本仓库维护者原创，也不另行授予原作品许可。
+- 小蚕霸王餐原规则作者：奶思（鸣谢派大星、ZenMoFiShi、sliverkissm），来源 [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts/blob/main/QuantumultX/rewrite/split/partX/XiaoCanBaWangCan.snippet)。原版备份见 [upstream/XiaoCanBaWangCan.original.snippet](upstream/XiaoCanBaWangCan.original.snippet)。
+- 本仓库保留 papillon06 的开关选择与维护说明，不将原作者作品重新声明为本仓库维护者原创，也不另行授予原作品许可。
